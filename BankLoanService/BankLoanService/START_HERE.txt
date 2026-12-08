@@ -1,0 +1,35 @@
+BANK LOAN SERVICE - CLEAN PROJECT (WINDOWS)
+
+1. Stop any old BankLoanService process.
+2. Extract this ZIP into a NEW folder; do not merge it with the old project.
+3. Ensure JDK 17, 21 or 25 is installed and available on PATH or JAVA_HOME.
+4. Double-click START_BANK.bat. The first build needs internet.
+   It downloads Maven if necessary, runs a clean Maven build and tests,
+   and launches the packaged WAR. Do not start a second instance in Eclipse.
+5. Open http://localhost:8080/ once startup completes.
+
+ADMIN: http://localhost:8080/admin/login
+Username: admin
+Password: Admin@123
+
+CUSTOMER: http://localhost:8080/login
+Username: demo
+Password: Demo@123
+
+The H2 database and both accounts are created on first successful startup.
+No manual registration, Lombok installation, or MySQL setup is needed.
+All Java getters and setters are explicitly defined. Spring Boot 3.5.16
+supports Java 17 through 25. The Maven compiler targets Java 17.
+
+ECLIPSE: File > Import > Maven > Existing Maven Projects; select the
+BankLoanService folder. If the old project is already in the workspace,
+remove it from the workspace without deleting its files, then import this
+fresh copy. Maven > Update Project and Project > Clean. The preferred
+launch method is START_BANK.bat, since it packages the JSP web application.
+
+No old database, target directory, compiled classes, or Eclipse metadata
+is included. See README.md for optional MySQL configuration.
+
+This is complete source code and an automatic launcher, not a precompiled
+application. Full Maven build, runtime and Windows launcher execution were
+not verified in the authoring environment. For local educational use only.

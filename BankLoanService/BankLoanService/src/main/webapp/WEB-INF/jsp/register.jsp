@@ -1,0 +1,10 @@
+<%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
+<c:set var="ctx" value="${pageContext.request.contextPath}" />
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Register | BankLoan</title><link rel="stylesheet" href="${ctx}/css/style.css"></head><body>
+<%@ include file="parts/nav.jspf" %>
+<main class="container">
+<%@ include file="parts/messages.jspf" %>
+<section class="auth wide card"><span class="eyebrow">CUSTOMER REGISTRATION</span><h1>Create your account</h1><p class="muted">Use fictional data for this classroom project.</p><form class="form" action="${ctx}/register" method="post"><input type="hidden" name="_csrf" value="${sessionScope.csrfToken}"><div class="form-grid"><label>Full name<input name="name" value="<c:out value='${registerForm.name}'/>" maxlength="80" required></label><label>Email<input type="email" name="email" value="<c:out value='${registerForm.email}'/>" maxlength="120" required></label><label>Mobile number<input type="tel" name="mobile" value="<c:out value='${registerForm.mobile}'/>" pattern="[0-9]{10}" maxlength="10" required></label><label>Username<input name="username" value="<c:out value='${registerForm.username}'/>" pattern="[A-Za-z0-9_]{3,40}" maxlength="40" required autocomplete="username"></label><label>Password<input type="password" name="password" minlength="8" maxlength="72" required autocomplete="new-password"></label><label>Confirm password<input type="password" name="confirmPassword" minlength="8" maxlength="72" required autocomplete="new-password"></label></div><button class="button full" type="submit">Register</button></form><p class="muted">Already registered? <a href="${ctx}/login">Sign in</a></p></section>
+</main><footer>BankLoan Service &middot; Educational demonstration only. Rates are illustrative.</footer></body></html>
